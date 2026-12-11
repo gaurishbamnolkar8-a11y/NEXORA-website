@@ -1,0 +1,906 @@
+
+/* =====================================
+   NEXORA — COSMIC WEBSITE DESIGN
+   ===================================== */
+
+/* 1. GLOBAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --background: #100B20;
+    --purple: #542A91;
+    --gold: #D8AC54;
+    --white: #E9E3F3;
+    --muted: #BDB4CF;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: var(--white);
+    overflow-x: hidden;
+    line-height: 1.7;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* 2. NAVIGATION */
+
+header {
+    width: 100%;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(16, 11, 32, 0.90);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(216, 172, 84, 0.15);
+}
+
+nav {
+    min-height: 75px;
+    padding: 15px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    color: var(--white);
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.nav-links a {
+    font-size: 13px;
+    color: var(--muted);
+    transition: color 0.3s ease;
+}
+  
+@media (hover: hover) and (pointer: fine) {
+    .nav-links a:hover {
+        color: var(--gold);
+    }
+}
+
+/* 3. HERO SECTION */
+
+.hero {
+    min-height: 90vh;
+    padding: 65px 20px 90px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 45%,
+            rgba(84, 42, 145, 0.30),
+            transparent 55%
+        ),
+        radial-gradient(
+            ellipse at 50% 100%,
+            rgba(216, 172, 84, 0.06),
+            transparent 60%
+        );
+}
+
+.tagline {
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 5px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(45px, 8vw, 82px);
+    line-height: 1.12;
+    letter-spacing: 2px;
+    margin: 22px 0;
+    color: var(--white);
+}
+
+.description {
+    max-width: 480px;
+    color: var(--muted);
+    font-size: 16px;
+    margin-bottom: 30px;
+}
+
+/* 4. EXPLORE BUTTON */
+
+.main-button {
+    display: inline-block;
+    padding: 13px 30px;
+    background: var(--gold);
+    color: var(--background);
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    box-shadow: 0 0 22px rgba(216, 172, 84, 0.20);
+    transition: all 0.3s ease;
+}
+
+.main-button:hover {
+    background: #F0CB78;
+    transform: translateY(-4px);
+    box-shadow: 0 0 35px rgba(216, 172, 84, 0.40);
+}
+
+/* 5. COSMIC ORBIT */
+
+.orbit-art {
+    width: 190px;
+    height: 190px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Stationary golden oval */
+
+.orbit-ring {
+    position: absolute;
+    width: 190px;
+    height: 85px;
+    border: 1.5px solid var(--gold);
+    border-radius: 50%;
+    transform: rotate(-25deg);
+}
+
+/* Centre planet */
+
+.orbit-planet {
+    position: absolute;
+    width: 65px;
+    height: 65px;
+    left: 62.5px;
+    top: 62.5px;
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle at 30% 30%,
+        #A77AE0,
+        #542A91 55%,
+        #100B20
+    );
+
+    box-shadow:
+        0 0 25px rgba(84, 42, 145, 0.8),
+        0 0 50px rgba(84, 42, 145, 0.35);
+
+    z-index: 2;
+    animation: planet-pulse 10s ease-in-out infinite;
+}
+
+/* Satellite */
+
+.orbit-satellite {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    left: 50%;
+    top: 50%;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 15px var(--gold);
+
+    offset-path: ellipse(95px 42.5px at 50% 50%);
+    offset-rotate: 0deg;
+
+    animation: satellite-orbit 8s linear infinite;
+    z-index: 3;
+}
+
+@keyframes satellite-orbit {
+    from {
+        offset-distance: 0%;
+    }
+
+    to {
+        offset-distance: 100%;
+    }
+}
+
+@keyframes planet-pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.12);
+    }
+}
+
+/* 6. CONTENT SECTIONS */
+
+.content-section {
+    padding: 110px 10%;
+    text-align: center;
+    position: relative;
+    border-top: 1px solid rgba(216, 172, 84, 0.08);
+}
+
+.content-section:nth-of-type(odd) {
+    background: rgba(84, 42, 145, 0.07);
+}
+
+.section-label {
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+.content-section h2 {
+    font-size: clamp(30px, 5vw, 45px);
+    color: var(--white);
+    margin-bottom: 22px;
+}
+
+.content-section > p:not(.section-label) {
+    max-width: 650px;
+    margin: 0 auto;
+    color: var(--muted);
+}
+
+/* 7. PRODUCT CARD */
+
+.product-card {
+    max-width: 430px;
+    margin: 40px auto 0;
+    padding: 35px 30px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(84, 42, 145, 0.30),
+        rgba(16, 11, 32, 0.85)
+    );
+
+    border: 1px solid rgba(216, 172, 84, 0.25);
+    border-radius: 18px;
+
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    transition: 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--gold);
+    box-shadow: 0 12px 35px rgba(84, 42, 145, 0.25);
+}
+
+.product-card h3 {
+    color: var(--gold);
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+.product-card p {
+    color: var(--muted);
+    margin-bottom: 22px;
+}
+
+.product-card span {
+    display: inline-block;
+    color: var(--gold);
+    border: 1px solid rgba(216, 172, 84, 0.4);
+    border-radius: 20px;
+    padding: 6px 15px;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+/* 8. FOOTER */
+
+footer {
+    padding: 28px 15px;
+    text-align: center;
+    color: #968BAA;
+    font-size: 12px;
+    border-top: 1px solid rgba(216, 172, 84, 0.15);
+    background: #0B0716;
+}
+
+/* 9. MOBILE DESIGN */
+
+@media (max-width: 700px) {
+
+    nav {
+        flex-direction: column;
+        gap: 12px;
+        padding: 15px 10px;
+    }
+
+    .logo {
+        font-size: 23px;
+    }
+
+    .nav-links {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px 17px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+  .product-card {
+    padding: 25px 20px;
+  }
+}
+
+/* =================================
+   NEXORA COSMIC EMBLEM
+   ================================= */
+
+.orbit-art {
+    width: 190px;
+    height: 190px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Soft purple halo */
+
+.orbit-art::before {
+    content: "";
+    position: absolute;
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(84, 42, 145, 0.35),
+        rgba(84, 42, 145, 0.08) 55%,
+        transparent 75%
+    );
+    filter: blur(12px);
+}
+
+/* Golden orbital ring */
+
+.orbit-ring {
+    position: absolute;
+    width: 190px;
+    height: 85px;
+    left: 0;
+    top: 52.5px;
+    border: 1.5px solid #D8AC54;
+    border-radius: 50%;
+    transform: rotate(-25deg);
+}
+
+/* Centre planet */
+
+.orbit-planet {
+    position: absolute;
+    width: 65px;
+    height: 65px;
+    left: 62.5px;
+    top: 62.5px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle at 30% 30%,
+        #A77AE0,
+        #542A91 55%,
+        #100B20
+    );
+    box-shadow:
+        0 0 25px rgba(84, 42, 145, 0.8),
+        0 0 50px rgba(84, 42, 145, 0.35);
+    z-index: 2;
+}
+
+/* Small cosmic stars */
+
+.orbit-star {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #D8AC54;
+    box-shadow: 0 0 8px #D8AC54;
+    z-index: 3;
+    animation: star-twinkle 2.5s ease-in-out infinite;
+}
+
+.star-one {
+    top: 25px;
+    left: 45px;
+}
+
+.star-two {
+    top: 35px;
+    right: 28px;
+    animation-delay: 0.6s;
+}
+
+.star-three {
+    bottom: 28px;
+    left: 30px;
+    background: #E9E3F3;
+    animation-delay: 1.2s;
+}
+
+.star-four {
+    bottom: 35px;
+    right: 42px;
+    background: #E9E3F3;
+    animation-delay: 1.8s;
+}
+
+/* Gentle twinkle */
+
+@keyframes star-twinkle {
+    0%, 100% {
+        opacity: 0.4;
+        transform: scale(0.8);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.4);
+    }
+}
+
+  
+/* =================================
+   NEXORA ABOUT SECTION
+   ================================= */
+
+.about-section {
+    position: relative;
+    overflow: hidden;
+}
+
+.about-content {
+    max-width: 650px;
+    margin: 35px auto 0;
+}
+
+.about-content h2 {
+    font-size: clamp(36px, 8vw, 58px);
+    line-height: 1.15;
+    margin-bottom: 25px;
+}
+
+.about-content h2 span {
+    display: block;
+    color: #D8AC54;
+}
+
+.about-content > p {
+    max-width: 540px;
+    line-height: 1.9;
+}
+
+.about-highlight {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 35px;
+    padding: 18px;
+    border: 1px solid rgba(216, 172, 84, 0.2);
+    border-radius: 12px;
+    background: rgba(84, 42, 145, 0.12);
+}
+
+.highlight-dot {
+    width: 8px;
+    height: 8px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #D8AC54;
+    box-shadow: 0 0 12px #D8AC54;
+}
+
+.about-highlight p {
+    margin: 0;
+    color: #E9E3F3;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+  
+
+/* =================================
+   NEXORA PRODUCT CARD
+   ================================= */
+
+.product-card {
+    position: relative;
+    max-width: 650px;
+    margin: 40px auto 0;
+    padding: 35px;
+    text-align: left;
+    border: 1px solid rgba(216, 172, 84, 0.25);
+    border-radius: 18px;
+    background:
+        radial-gradient(
+            circle at top right,
+            rgba(84, 42, 145, 0.25),
+            transparent 55%
+        ),
+        linear-gradient(
+            135deg,
+            #19112B,
+            #100B20
+        );
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease,
+                border-color 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(216, 172, 84, 0.65);
+    box-shadow:
+        0 18px 50px rgba(84, 42, 145, 0.2),
+        0 0 25px rgba(216, 172, 84, 0.06);
+}
+
+.product-number {
+    color: #D8AC54;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.product-card h3 {
+    color: #E9E3F3;
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.product-card > p:not(.product-number) {
+    color: #B9B0C9;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+.product-card span {
+    display: inline-block;
+    margin-top: 22px;
+    padding: 9px 15px;
+    border: 1px solid rgba(216, 172, 84, 0.35);
+    border-radius: 30px;
+    color: #D8AC54;
+    background: rgba(216, 172, 84, 0.06);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+  
+/* =================================
+   NEXORA SERVICES
+   ================================= */
+
+.services-intro {
+    max-width: 550px;
+    margin: 15px auto 40px;
+    line-height: 1.8;
+    color: #B9B0C9;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.service-card {
+    padding: 28px 24px;
+    text-align: left;
+    border: 1px solid rgba(216, 172, 84, 0.18);
+    border-radius: 16px;
+    background: linear-gradient(
+        145deg,
+        rgba(84, 42, 145, 0.18),
+        rgba(16, 11, 32, 0.85)
+    );
+    transition: transform 0.3s ease,
+                border-color 0.3s ease,
+                background 0.3s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(216, 172, 84, 0.6);
+    background: linear-gradient(
+        145deg,
+        rgba(84, 42, 145, 0.28),
+        rgba(16, 11, 32, 0.95)
+    );
+}
+
+.service-number {
+    display: block;
+    margin-bottom: 25px;
+    color: #D8AC54;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.service-card h3 {
+    margin-bottom: 14px;
+    color: #E9E3F3;
+    font-size: 21px;
+}
+
+.service-card p {
+    color: #B9B0C9;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* Mobile layout */
+
+@media (max-width: 700px) {
+    .services-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .service-card {
+        padding: 25px 22px;
+    }
+}
+
+
+/* =================================
+   NEXORA CONTACT SECTION
+   ================================= */
+
+.contact-section {
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(84, 42, 145, 0.18),
+            transparent 70%
+        );
+}
+
+.contact-description {
+    max-width: 480px;
+    margin: 20px auto 30px;
+    color: #B9B0C9;
+    line-height: 1.8;
+}
+
+.contact-button {
+    display: inline-block;
+    padding: 14px 25px;
+    border-radius: 30px;
+    background: #D8AC54;
+    color: #100B20;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.contact-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(216, 172, 84, 0.25);
+}
+
+.contact-note {
+    margin-top: 25px;
+    color: #8F829F;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+  
+/* =================================
+   NEXORA FOOTER
+   ================================= */
+
+.site-footer {
+    padding: 55px 20px 30px;
+    text-align: center;
+    background: #0B0716;
+    border-top: 1px solid rgba(216, 172, 84, 0.15);
+}
+
+.footer-brand {
+    color: #E9E3F3;
+    font-size: 27px;
+    font-weight: 700;
+    letter-spacing: 4px;
+}
+
+.footer-brand span {
+    color: #D8AC54;
+}
+
+.footer-tagline {
+    max-width: 320px;
+    margin: 15px auto 30px;
+    color: #9388A5;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.footer-line {
+    width: 100%;
+    max-width: 650px;
+    height: 1px;
+    margin: 0 auto 25px;
+    background: rgba(216, 172, 84, 0.15);
+}
+
+.footer-copyright {
+    color: #81768F;
+    font-size: 11px;
+}
+
+.footer-signature {
+    margin-top: 12px;
+    color: #D8AC54;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+  
+/* =================================
+   NEXORA — COSMIC STARFIELD
+   ================================= */
+
+body {
+    position: relative;
+    isolation: isolate;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.55;
+
+    background-image:
+        radial-gradient(1px 1px at 15% 20%, #E9E3F3 99%, transparent),
+        radial-gradient(1.5px 1.5px at 75% 15%, #D8AC54 99%, transparent),
+        radial-gradient(1px 1px at 45% 65%, #E9E3F3 99%, transparent),
+        radial-gradient(1.5px 1.5px at 90% 75%, #D8AC54 99%, transparent),
+        radial-gradient(1px 1px at 25% 85%, #E9E3F3 99%, transparent),
+        radial-gradient(1px 1px at 60% 40%, #E9E3F3 99%, transparent),
+        radial-gradient(1.5px 1.5px at 5% 55%, #D8AC54 99%, transparent);
+
+    background-size:
+        340px 390px,
+        420px 460px,
+        370px 430px,
+        450px 480px,
+        390px 420px,
+        430px 450px,
+        410px 470px;
+
+    animation: cosmic-drift 100s linear infinite;
+}
+
+/* Gentle movement */
+
+@keyframes cosmic-drift {
+    from {
+        background-position: 0 0;
+    }
+
+    to {
+        background-position: 100px 180px;
+    }
+}
+
+/* Respect reduced-motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+    body::before {
+        animation: none;
+    }
+}
+
+  
+/* =================================
+   NEXORA — NEBULA ATMOSPHERE
+   ================================= */
+
+.hero {
+    background:
+        radial-gradient(
+            ellipse at 50% 35%,
+            rgba(84, 42, 145, 0.16),
+            transparent 55%
+        ),
+        radial-gradient(
+            ellipse at 80% 85%,
+            rgba(216, 172, 84, 0.05),
+            transparent 45%
+        );
+}
+
+  
+/* =================================
+   NEXORA — SMOOTH NAVIGATION
+   ================================= */
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+section {
+    scroll-margin-top: 85px;
+}
+
+  
+/* =================================
+   NEXORA — ACTIVE NAV LINK
+   ================================= */
+
+.nav-links a.active {
+    color: #D8AC54;
+    text-shadow: 0 0 12px rgba(216, 172, 84, 0.3);
+}
+
+
+/* =================================
+   NEXORA — SCROLL REVEAL
+================================= */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease;
+}
+
+.reveal.revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Accessibility: reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
